@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Panel</title>
+</head>
+<body>
+
+<h2>Approve User</h2>
+
+<input id="userId" placeholder="User ID"><br><br>
+
+<button onclick="approve()">Approve</button>
+
+<script>
+    function approve() {
+        fetch(`/admin/approve/${userId.value}`, { method: 'POST' })
+            .then(r => r.text())
+            .then(alert);
+    }
+</script>
+
+</body>
+</html>

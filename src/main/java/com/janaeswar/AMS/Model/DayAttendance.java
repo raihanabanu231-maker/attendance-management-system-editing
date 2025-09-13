@@ -1,4 +1,4 @@
-package com.janaeswar.AMS.Modal;
+package com.janaeswar.AMS.Model;
 
 import java.time.LocalDateTime;
 import java.time.LocalDate;

@@ -1,48 +1,34 @@
 package com.janaeswar.AMS.Controller;
+
+import com.janaeswar.AMS.Entity.Attendance;
 import com.janaeswar.AMS.Service.AttendanceService;
-import org.springframework.format.annotation.DateTimeFormat;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.time.LocalDate;
-import java.time.LocalDateTime;
+import java.util.List;
 
-@CrossOrigin(origins = "*")
 @RestController
-@RequestMapping("/attendance")
+@RequestMapping("/api/attendance")
+@CrossOrigin
 public class AttendanceController {
 
-    private final AttendanceService attendanceService;
+    private final AttendanceService service;
 
-    public AttendanceController(AttendanceService attendanceService) {
-        this.attendanceService = attendanceService;
+    public AttendanceController(AttendanceService service) {
+        this.service = service;
     }
 
-    @GetMapping("/{employeeId}")
-    public ResponseEntity<?> getAttendance(@PathVariable String employeeId){
-        return attendanceService.getAttendance(employeeId);
+    @PostMapping("/checkin")
+    public Attendance checkIn(@RequestParam Long empId, @RequestParam String name) {
+        return service.checkIn(empId, name);
     }
 
-    @PostMapping("/addintime")
-    public ResponseEntity<?> addInTime(@RequestParam String employeeId,@RequestParam String agencyId,
-                                       @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime inTime) {
-        System.out.println(employeeId+" "+inTime);
-        return attendanceService.addInTime(employeeId, agencyId,inTime);
+    @PostMapping("/checkout/{id}")
+    public Attendance checkOut(@PathVariable Long id) {
+        return service.checkOut(id);
     }
 
-    @PostMapping("/addouttime")
-    public ResponseEntity<?> addOutTime(@RequestParam String employeeId,
-                                        @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime outTime) {
-        return attendanceService.addOutTime(employeeId, outTime);
-    }
-
-    @PostMapping("/addDate")
-    public ResponseEntity<?> addDate(@RequestParam String employeeId,
-                                     @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
-            return attendanceService.addDate(employeeId,date);
-    }
-    @GetMapping("/getpresentemployeesbyagencyid/{agencyId}")
-    public ResponseEntity<?> getPresentEmployeesByAgencyId(@PathVariable String agencyId){
-        return attendanceService.getPresentEmployeesByAgencyId(agencyId,LocalDate.now());
+    @GetMapping
+    public List<Attendance> all() {
+        return service.all();
     }
 }

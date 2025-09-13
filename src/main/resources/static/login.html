@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 100px;
+        }
+        input {
+            padding: 10px;
+            width: 250px;
+            margin: 8px;
+        }
+        button {
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+        #msg {
+            margin-top: 15px;
+            font-weight: bold;
+            color: red;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Login</h2>
+
+<form id="loginForm">
+    <input type="email" id="email" placeholder="Email" required><br>
+    <input type="password" id="password" placeholder="Password" required><br>
+
+    <!-- 🔁 BUTTON REPLACED -->
+    <button type="submit" id="loginBtn">Login</button>
+</form>
+
+<p id="msg"></p>
+
+<script>
+    document.getElementById("loginForm").addEventListener("submit", function (e) {
+        e.preventDefault(); // ❌ stop page reload
+
+        const email = document.getElementById("email").value;
+        const password = document.getElementById("password").value;
+        const msg = document.getElementById("msg");
+        const btn = document.getElementById("loginBtn");
+
+        msg.innerText = "Logging in...";
+        btn.disabled = true;
+
+        fetch("/auth/login", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/x-www-form-urlencoded"
+            },
+            body: `email=${encodeURIComponent(email)}&password=${encodeURIComponent(password)}`
+        })
+        .then(res => res.text())
+        .then(data => {
+            btn.disabled = false;
+
+            if (data === "LOGIN_SUCCESS") {
+                window.location.href = "employee-dashboard.html";
+            } else if (data === "ADMIN_LOGIN_SUCCESS") {
+                window.location.href = "admin.html";
+            } else if (data === "Admin approval pending" || data === "ADMIN_APPROVAL_PENDING") {
+                msg.innerText = "⏳ Waiting for admin approval";
+            } else {
+                msg.innerText = data;
+            }
+        })
+        .catch(() => {
+            btn.disabled = false;
+            msg.innerText = "Server error. Try again.";
+        });
+    });
+</script>
+
+</body>
+</html>

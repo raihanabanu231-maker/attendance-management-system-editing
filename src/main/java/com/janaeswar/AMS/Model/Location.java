@@ -1,4 +1,4 @@
-package com.janaeswar.AMS.Modal;
+package com.janaeswar.AMS.Model;
 
 public class Location {
     public double latitude;

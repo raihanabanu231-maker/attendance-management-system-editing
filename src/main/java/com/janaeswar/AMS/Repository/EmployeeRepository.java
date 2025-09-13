@@ -1,16 +1,8 @@
 package com.janaeswar.AMS.Repository;
 
-import com.janaeswar.AMS.Modal.Agency;
-import com.janaeswar.AMS.Modal.Employee;
-import org.springframework.data.mongodb.repository.MongoRepository;
+import com.janaeswar.AMS.Model.Employee;
+import org.springframework.data.jpa.repository.JpaRepository;
 
-import java.util.List;
-import java.util.Optional;
-
-public interface EmployeeRepository extends MongoRepository<Employee,String> {
-    Optional<Employee> findTopByOrderByEmployeeIdDesc();
-    List<Employee> findByAgencyId(String agencyId);
-    Optional<Employee> findByPhoneNumber(long phoneNumber);
-    long countByAgencyIdAndIsActiveTrue(String agencyId);
-    long countByIsActiveTrue();
+public interface EmployeeRepository extends JpaRepository<Employee, Long> {
 }
+
